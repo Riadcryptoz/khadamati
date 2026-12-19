@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدماتي - صيانة المنزل والحديقة في وهران</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#0f2a33;color:#fff}
+header{text-align:center;padding:24px 16px;background:linear-gradient(180deg,#1a4a5a,#0f2a33)}
+.logo{font-size:52px;opacity:.15;position:absolute;left:50%;transform:translateX(-50%)}
+h1{color:#c9a6ff;font-size:32px;margin:10px 0 5px}
+p.sub{color:#ddd}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.card{background:#1e3a44;border:1px solid #c0c0c0;border-radius:16px;padding:16px;text-align:center;cursor:pointer}
+.card span{font-size:32px}
+.card b{display:block;margin-top:8px}
+.card small{color:#bbb}
+.form{margin:16px;background:#fff;color:#111;border-radius:16px;padding:16px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-family:inherit}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;margin-top:8px;cursor:pointer}
+.cash{background:#111;color:#fff}
+.pi{background:#7b2ff7;color:#fff}
+.box{background:#f1f1f1;border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.hidden{display:none}
+.warranty{padding:0 16px 20px;font-size:13px;color:#ccc;line-height:1.8}
+</style>
+</head>
+<body>
+<header><div style="position:relative"><div class="logo">🦁</div>
+<h1>خدماتي</h1><p class="sub">صيانة المنزل والحديقة في وهران - كاش و Pi</p>
+<p style="font-size:13px">السباكة • الكهرباء • التكييف • CCTV • الدهان • النجارة • البناء • الترميم • الحدائق • عزل الأسطح • التنظيف</p>
+</div></header>
+
+<div class="grid" id="services"></div>
+
+<div class="form">
+<h3>اطلب خدمة</h3>
+<select id="service"><option>اختر الخدمة</option></select>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="address" placeholder="العنوان في وهران">
+<textarea id="desc" placeholder="اشرح المشكل..."></textarea>
+<input id="date" type="date">
+<button class="btn cash" onclick="sendOrder()">إرسال الطلب - نتصل بك لتأكيد السعر</button>
+
+<div id="agreeBox" class="box hidden">
+<b>تم الاتفاق هاتفيا على مبلغ: <span id="agreedPrice">15000</span> دج، هل توافق؟</b>
+<button class="btn cash" onclick="confirmOrder()">موافق ✅ ابدأ العمل</button>
+</div>
+
+<div id="payBox" class="box hidden">
+<b>السعر الإجمالي: <span id="total">15000</span> دج</b><br>
+المدفوع: <span id="paid">0</span> دج - المتبقي: <span id="left">15000</span> دج
+<button class="btn cash" onclick="payCash()">ادفع كاش - على مراحل</button>
+<button class="btn pi" onclick="payPi()">ادفع بـ Pi</button>
+<p id="piStatus" style="font-size:13px;color:#333"></p>
+</div>
+</div>
+
+<div class="warranty">
+<b>الضمان:</b><br>
+عزل الأسطح: 5 سنوات - السباكة / الكهرباء: 1 سنة - التكييف: 1 سنة - CCTV: 6 أشهر - الدهان / الحدائق: 3 أشهر<br>
+في حال فشل Pi، يتم الدفع كاش تلقائيا.
+</div>
+
+<script>
+const Pi = window.Pi;
+if(Pi) Pi.init({version:"2.0", sandbox:true});
+const services=[
+["🔧","السباكة","Plumbing"],["⚡","الكهرباء","Electricity"],["❄️","التكييف والتبريد","AC"],
+["📹","كاميرات CCTV","CCTV"],["🎨","الدهان","Painting"],["🪵","النجارة","Carpentry"],
+["🏗️","البناء","Construction"],["🔨","الترميم","Renovation"],["🌿","الحدائق","Gardens"],
+["🏠","عزل الأسطح","Roof"],["🧹","التنظيف","Cleaning"]];
+const grid=document.getElementById('services');
+const sel=document.getElementById('service');
+services.forEach(s=>{
+  grid.innerHTML+=`<div class="card" onclick="pick('${s[1]}')"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></div>`;
+  sel.innerHTML+=`<option>${s[1]}</option>`;
+});
+function pick(n){ sel.value=n; window.scrollTo(0,400); }
+function sendOrder(){
+  if(!document.getElementById('phone').value){ alert('دخل رقم الهاتف'); return; }
+  document.getElementById('agreeBox').classList.remove('hidden');
+  alert('تم استلام طلبك، سنتصل بك لتأكيد السعر');
+}
+function confirmOrder(){ document.getElementById('payBox').classList.remove('hidden'); }
+function payCash(){ document.getElementById('paid').innerText='7500'; document.getElementById('left').innerText='7500'; alert('تم تسجيل دفعة كاش 7500 دج - المتبقي 7500 دج'); }
+async function payPi(){
+  document.getElementById('piStatus').innerText='جاري فتح محفظة Pi...';
+  try{
+    if(!Pi) throw new Error('no pi');
+    const auth = await Pi.authenticate(['payments'], ()=>{});
+    const pay = await Pi.createPayment({amount:1, memo:"Khadamati - خدماتي", metadata:{service:sel.value}}, {
+      onReadyForServerApproval: (id)=>{ console.log(id); },
+      onReadyForServerCompletion: (id,tx)=>{ document.getElementById('piStatus').innerText='تم الدفع بـ Pi بنجاح ✅ Tx: '+tx; },
+      onCancel: ()=>{ document.getElementById('piStatus').innerText='تم الإلغاء - يمكنك الدفع كاش'; },
+      onError: ()=>{ document.getElementById('piStatus').innerText='فشل Pi - ادفع كاش'; }
+    });
+  }catch(e){ document.getElementById('piStatus').innerText='Pi غير متاح في المتصفح - جرب من Pi Browser - أو ادفع كاش'; }
+}
+</script>
+</body>
+</html>
