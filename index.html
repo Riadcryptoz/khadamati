@@ -79,7 +79,7 @@ services.forEach(s=>{
   grid.innerHTML+=`<div class="card" onclick="pick('${s[1]}')"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></div>`;
   sel.innerHTML+=`<option>${s[1]}</option>`;
 });
-function pick(n){ sel.value=n; window.scrollTo(0,400); }
+function pick(n){ sel.value=n; document.getElementById('service').scrollIntoView({behavior:'smooth',block:'center'}); }
 function sendOrder(){
   if(!document.getElementById('phone').value){ alert('دخل رقم الهاتف'); return; }
   document.getElementById('agreeBox').classList.remove('hidden');
