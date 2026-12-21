@@ -3,103 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدماتي - صيانة المنزل والحديقة في وهران</title>
+<title>خدماتي - Khadamati</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}
-body{margin:0;background:#0f2a33;color:#fff}
-header{text-align:center;padding:24px 16px;background:linear-gradient(180deg,#1a4a5a,#0f2a33)}
-.logo{font-size:52px;opacity:.15;position:absolute;left:50%;transform:translateX(-50%)}
-h1{color:#c9a6ff;font-size:32px;margin:10px 0 5px}
-p.sub{color:#ddd}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.card{background:#1e3a44;border:1px solid #c0c0c0;border-radius:16px;padding:16px;text-align:center;cursor:pointer}
-.card span{font-size:32px}
-.card b{display:block;margin-top:8px}
-.card small{color:#bbb}
-.form{margin:16px;background:#fff;color:#111;border-radius:16px;padding:16px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-family:inherit}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;margin-top:8px;cursor:pointer}
-.cash{background:#111;color:#fff}
-.pi{background:#7b2ff7;color:#fff}
-.box{background:#f1f1f1;border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
-.hidden{display:none}
-.warranty{padding:0 16px 20px;font-size:13px;color:#ccc;line-height:1.8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Tahoma,Arial}
+body{background:#0f172a;color:#fff;min-height:100vh}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;position:sticky;top:0}
+.logo{font-size:22px;font-weight:900}
+.logo span{color:#facc15}
+.btn{background:#facc15;color:#000;border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn2{background:#22c55e;color:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.hero{padding:28px 16px;text-align:center}
+.hero h1{font-size:32px;line-height:1.3}
+.hero h1 b{color:#facc15}
+.hero p{opacity:.8;margin-top:10px}
+.search{margin:18px 16px;background:#1e293b;padding:12px;border-radius:16px;display:flex;gap:8px}
+.search input{flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px;border-radius:12px;outline:none}
+.grid{padding:0 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1e293b;padding:16px;border-radius:18px;text-align:center;cursor:pointer;border:1px solid #334155}
+.card div{font-size:34px}
+.card h3{margin:8px 0 4px}
+.card p{font-size:13px;opacity:.7}
+.card b{color:#facc15}
+.box{margin:0 16px 16px;background:#1e293b;padding:16px;border-radius:18px;border:1px solid #334155}
+.box h3{margin-bottom:10px}
+.box input,.box select,.box textarea{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;outline:none}
+.paybox{display:none}
+.paybox.show{display:block}
+#msg{text-align:center;padding:10px;color:#4ade80;font-weight:700}
+footer{text-align:center;padding:20px;opacity:.6;font-size:13px}
 </style>
 </head>
 <body>
-<header><div style="position:relative"><div class="logo">🦁</div>
-<h1>خدماتي</h1><p class="sub">صيانة المنزل والحديقة في وهران - كاش و Pi</p>
-<p style="font-size:13px">السباكة • الكهرباء • التكييف • CCTV • الدهان • النجارة • البناء • الترميم • الحدائق • عزل الأسطح • التنظيف</p>
-</div></header>
 
-<div class="grid" id="services"></div>
+<header>
+<div class="logo">🦁 <span>خدماتي</span></div>
+<button class="btn" onclick="loginPi()">🔐 دخول بـ Pi Account</button>
+</header>
 
-<div class="form">
-<h3>اطلب خدمة</h3>
-<select id="service"><option>اختر الخدمة</option></select>
-<input id="name" placeholder="الاسم الكامل">
+<div class="hero">
+<h1>أي خدمة تحتاجها؟<br><b>نوصلوهالك لباب الدار</b></h1>
+<p>كهرباء • سباكة • تنظيف • توصيل • CCTV • دهان</p>
+<p id="user">👤 ضيف - سجل دخولك بـ Pi</p>
+</div>
+
+<div class="search">
+<input id="q" placeholder="🔍 واش تحوس؟ مثال: كهربائي...">
+<button class="btn" onclick="doSearch()">بحث</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="box">
+<h3>📝 اطلب خدمة الآن</h3>
+<input id="name" placeholder="اسمك الكامل">
 <input id="phone" placeholder="رقم الهاتف">
-<input id="address" placeholder="العنوان في وهران">
-<textarea id="desc" placeholder="اشرح المشكل..."></textarea>
-<input id="date" type="date">
-<button class="btn cash" onclick="sendOrder()">إرسال الطلب - نتصل بك لتأكيد السعر</button>
-
-<div id="agreeBox" class="box hidden">
-<b>تم الاتفاق هاتفيا على مبلغ: <span id="agreedPrice">15000</span> دج، هل توافق؟</b>
-<button class="btn cash" onclick="confirmOrder()">موافق ✅ ابدأ العمل</button>
+<select id="service">
+<option>كهرباء</option><option>سباكة</option><option>تنظيف</option><option>توصيل</option><option>CCTV</option><option>دهان</option><option>نجارة</option><option>تكييف</option>
+</select>
+<textarea id="desc" placeholder="اشرح المشكل / واش تحتاج..."></textarea>
+<button class="btn" style="width:100%" onclick="order()">✅ اطلب الآن - الدفع بـ Pi</button>
 </div>
 
-<div id="payBox" class="box hidden">
-<b>السعر الإجمالي: <span id="total">15000</span> دج</b><br>
-المدفوع: <span id="paid">0</span> دج - المتبقي: <span id="left">15000</span> دج
-<button class="btn cash" onclick="payCash()">ادفع كاش - على مراحل</button>
-<button class="btn pi" onclick="payPi()">ادفع بـ Pi</button>
-<p id="piStatus" style="font-size:13px;color:#333"></p>
-</div>
+<div class="box paybox" id="paybox">
+<h3>💰 تأكيد الدفع بـ Pi</h3>
+<p id="payInfo" style="margin-bottom:12px;opacity:.8"></p>
+<button class="btn2" style="width:100%" onclick="payPi()">💜 ادفع بـ Pi الآن</button>
 </div>
 
-<div class="warranty">
-<b>الضمان:</b><br>
-عزل الأسطح: 5 سنوات - السباكة / الكهرباء: 1 سنة - التكييف: 1 سنة - CCTV: 6 أشهر - الدهان / الحدائق: 3 أشهر<br>
-في حال فشل Pi، يتم الدفع كاش تلقائيا.
-</div>
+<div id="msg"></div>
+
+<footer>© 2026 خدماتي - Khadamati | الدفع بـ Pi Network</footer>
 
 <script>
 const Pi = window.Pi;
 if(Pi) Pi.init({version:"2.0", sandbox:true});
+let currentUser=null;
+let selectedPrice=0;
+let selectedName="";
 const services=[
-["🔧","السباكة","Plumbing"],["⚡","الكهرباء","Electricity"],["❄️","التكييف والتبريد","AC"],
-["📹","كاميرات CCTV","CCTV"],["🎨","الدهان","Painting"],["🪵","النجارة","Carpentry"],
-["🏗️","البناء","Construction"],["🔨","الترميم","Renovation"],["🌿","الحدائق","Gardens"],
-["🏠","عزل الأسطح","Roof"],["🧹","التنظيف","Cleaning"]];
-const grid=document.getElementById('services');
-const sel=document.getElementById('service');
-services.forEach(s=>{
-  grid.innerHTML+=`<div class="card" onclick="pick('${s[1]}')"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></div>`;
-  sel.innerHTML+=`<option>${s[1]}</option>`;
-});
-function pick(n){ sel.value=n; document.getElementById('service').scrollIntoView({behavior:'smooth',block:'center'}); }
-function sendOrder(){
-  if(!document.getElementById('phone').value){ alert('دخل رقم الهاتف'); return; }
-  document.getElementById('agreeBox').classList.remove('hidden');
-  alert('تم استلام طلبك، سنتصل بك لتأكيد السعر');
-}
-function confirmOrder(){ document.getElementById('payBox').classList.remove('hidden'); }
-function payCash(){ document.getElementById('paid').innerText='7500'; document.getElementById('left').innerText='7500'; alert('تم تسجيل دفعة كاش 7500 دج - المتبقي 7500 دج'); }
-async function payPi(){
-  document.getElementById('piStatus').innerText='جاري فتح محفظة Pi...';
-  try{
-    if(!Pi) throw new Error('no pi');
-    const auth = await Pi.authenticate(['payments'], ()=>{});
-    const pay = await Pi.createPayment({amount:1, memo:"Khadamati - خدماتي", metadata:{service:sel.value}}, {
-      onReadyForServerApproval: (id)=>{ console.log(id); },
-      onReadyForServerCompletion: (id,tx)=>{ document.getElementById('piStatus').innerText='تم الدفع بـ Pi بنجاح ✅ Tx: '+tx; },
-      onCancel: ()=>{ document.getElementById('piStatus').innerText='تم الإلغاء - يمكنك الدفع كاش'; },
-      onError: ()=>{ document.getElementById('piStatus').innerText='فشل Pi - ادفع كاش'; }
-    });
-  }catch(e){ document.getElementById('piStatus').innerText='Pi غير متاح في المتصفح - جرب من Pi Browser - أو ادفع كاش'; }
-}
-</script>
-</body>
-</html>
+{icon:"⚡",name:"كهرباء",price
