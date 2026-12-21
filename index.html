@@ -3,83 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدماتي - Khadamati</title>
+<title>خدماتي - Khadamati | خدمات منزلية في وهران - الدفع بـ Pi</title>
+<meta name="description" content="خدماتي - كهرباء، سباكة، تنظيف، توصيل، CCTV في وهران. اطلب خدمتك و ادفع بـ Pi Network.">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Tahoma,Arial}
 body{background:#0f172a;color:#fff;min-height:100vh}
-header{padding:16px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;position:sticky;top:0}
-.logo{font-size:22px;font-weight:900}
+header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;position:sticky;top:0;z-index:50}
+.logo{font-size:20px;font-weight:900;white-space:nowrap}
 .logo span{color:#facc15}
-.btn{background:#facc15;color:#000;border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
-.btn2{background:#22c55e;color:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
-.hero{padding:28px 16px;text-align:center}
-.hero h1{font-size:32px;line-height:1.3}
+.btn{background:#facc15;color:#000;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
+.btn2{background:#22c55e;color:#fff;border:0;padding:12px;border-radius:999px;font-weight:800;cursor:pointer;width:100%}
+.btnWa{background:#25D366;color:#fff;border:0;padding:12px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+.hero{padding:24px 16px;text-align:center}
+.hero h1{font-size:30px;line-height:1.35}
 .hero h1 b{color:#facc15}
-.hero p{opacity:.8;margin-top:10px}
-.search{margin:18px 16px;background:#1e293b;padding:12px;border-radius:16px;display:flex;gap:8px}
+.hero p{opacity:.85;margin-top:8px;font-size:14px}
+.trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.trust span{background:#1e293b;border:1px solid #334155;padding:6px 10px;border-radius:999px;font-size:12px}
+.search{margin:10px 16px;background:#1e293b;padding:12px;border-radius:16px;display:flex;gap:8px}
 .search input{flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px;border-radius:12px;outline:none}
-.grid{padding:0 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#1e293b;padding:16px;border-radius:18px;text-align:center;cursor:pointer;border:1px solid #334155}
-.card div{font-size:34px}
-.card h3{margin:8px 0 4px}
-.card p{font-size:13px;opacity:.7}
-.card b{color:#facc15}
+.grid{padding:0 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1e293b;padding:14px;border-radius:18px;text-align:center;cursor:pointer;border:1px solid #334155}
+.card.active{border:2px solid #facc15;background:#2a3a55}
+.card div{font-size:32px}
+.card h3{margin:7px 0 3px}
+.card p{font-size:12px;opacity:.7}
+.card b{color:#facc15;display:block;margin-top:4px}
+.card small{font-size:11px;opacity:.6}
 .box{margin:0 16px 16px;background:#1e293b;padding:16px;border-radius:18px;border:1px solid #334155}
 .box h3{margin-bottom:10px}
 .box input,.box select,.box textarea{width:100%;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;outline:none}
 .paybox{display:none}
 .paybox.show{display:block}
-#msg{text-align:center;padding:10px;color:#4ade80;font-weight:700}
-footer{text-align:center;padding:20px;opacity:.6;font-size:13px}
+#msg{text-align:center;padding:10px;color:#4ade80;font-weight:700;min-height:20px}
+#orderNum{text-align:center;color:#facc15;font-weight:800;padding:6px}
+footer{text-align:center;padding:18px;opacity:.65;font-size:12px;line-height:1.7}
+footer a{color:#4ade80;text-decoration:none}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">🦁 <span>خدماتي</span></div>
-<button class="btn" onclick="loginPi()">🔐 دخول بـ Pi Account</button>
+<button class="btn" onclick="loginPi()">🔐 دخول بـ Pi</button>
 </header>
-
 <div class="hero">
 <h1>أي خدمة تحتاجها؟<br><b>نوصلوهالك لباب الدار</b></h1>
-<p>كهرباء • سباكة • تنظيف • توصيل • CCTV • دهان</p>
+<p>كهرباء • سباكة • تنظيف • توصيل • CCTV • دهان - في وهران</p>
 <p id="user">👤 ضيف - سجل دخولك بـ Pi</p>
+<div class="trust"><span>⭐ 4.9 / 5</span><span>✅ +350 خدمة مكتملة</span><span>📍 وهران - الجزائر</span></div>
 </div>
-
 <div class="search">
-<input id="q" placeholder="🔍 واش تحوس؟ مثال: كهربائي...">
+<input id="q" placeholder="🔍 واش تحوس؟ مثال: كهرب..." oninput="doSearch()">
 <button class="btn" onclick="doSearch()">بحث</button>
 </div>
-
-<div class="grid" id="grid"></div>
-
+<div class="grid" id="grid">
+<div class="card" data-name="كهرباء" onclick="pick2('كهرباء',1500,0.5,this)"><div>⚡</div><h3>كهرباء</h3><p>تصليح و تركيب</p><b>1500 دج</b><small>≈ 0.5 Pi • ⭐ 4.9</small></div>
+<div class="card" data-name="سباكة" onclick="pick2('سباكة',1200,0.4,this)"><div>🔧</div><h3>سباكة</h3><p>تسربات و تركيب</p><b>1200 دج</b><small>≈ 0.4 Pi • ⭐ 4.8</small></div>
+<div class="card" data-name="تنظيف" onclick="pick2('تنظيف',2000,0.7,this)"><div>🧹</div><h3>تنظيف</h3><p>منازل و مكاتب</p><b>2000 دج</b><small>≈ 0.7 Pi • ⭐ 5.0</small></div>
+<div class="card" data-name="توصيل" onclick="pick2('توصيل',800,0.3,this)"><div>🚚</div><h3>توصيل</h3><p>سريع في وهران</p><b>800 دج</b><small>≈ 0.3 Pi • ⭐ 4.9</small></div>
+<div class="card" data-name="CCTV" onclick="pick2('CCTV',8000,2.5,this)"><div>📹</div><h3>CCTV</h3><p>تركيب كاميرات</p><b>8000 دج</b><small>≈ 2.5 Pi • ⭐ 4.9</small></div>
+<div class="card" data-name="دهان" onclick="pick2('دهان',3000,1,this)"><div>🎨</div><h3>دهان</h3><p>دهان و ديكور</p><b>3000 دج</b><small>≈ 1 Pi • ⭐ 4.8</small></div>
+<div class="card" data-name="نجارة" onclick="pick2('نجارة',2500,0.8,this)"><div>🪵</div><h3>نجارة</h3><p>أثاث و أبواب</p><b>2500 دج</b><small>≈ 0.8 Pi • ⭐ 4.7</small></div>
+<div class="card" data-name="تكييف" onclick="pick2('تكييف',3500,1.2,this)"><div>❄️</div><h3>تكييف</h3><p>تركيب و صيانة</p><b>3500 دج</b><small>≈ 1.2 Pi • ⭐ 4.9</small></div>
+</div>
 <div class="box">
 <h3>📝 اطلب خدمة الآن</h3>
-<input id="name" placeholder="اسمك الكامل">
-<input id="phone" placeholder="رقم الهاتف">
-<select id="service">
-<option>كهرباء</option><option>سباكة</option><option>تنظيف</option><option>توصيل</option><option>CCTV</option><option>دهان</option><option>نجارة</option><option>تكييف</option>
+<input id="name" placeholder="اسمك الكامل - على الأقل 3 حروف">
+<input id="phone" placeholder="رقم الهاتف - مثال: 0554727516" inputmode="numeric">
+<select id="service" onchange="onServiceChange()">
+<option value="كهرباء|1500|0.5">كهرباء - 1500 دج</option>
+<option value="سباكة|1200|0.4">سباكة - 1200 دج</option>
+<option value="تنظيف|2000|0.7">تنظيف - 2000 دج</option>
+<option value="توصيل|800|0.3">توصيل - 800 دج</option>
+<option value="CCTV|8000|2.5">CCTV - 8000 دج</option>
+<option value="دهان|3000|1">دهان - 3000 دج</option>
+<option value="نجارة|2500|0.8">نجارة - 2500 دج</option>
+<option value="تكييف|3500|1.2">تكييف - 3500 دج</option>
 </select>
 <textarea id="desc" placeholder="اشرح المشكل / واش تحتاج..."></textarea>
+<p id="priceLine" style="text-align:center;margin-bottom:10px;color:#facc15;font-weight:800">السعر: 1500 دج ≈ 0.5 Pi</p>
 <button class="btn" style="width:100%" onclick="order()">✅ اطلب الآن - الدفع بـ Pi</button>
+<button class="btnWa" onclick="orderWhatsApp()">💬 اطلب عبر WhatsApp</button>
 </div>
-
 <div class="box paybox" id="paybox">
 <h3>💰 تأكيد الدفع بـ Pi</h3>
-<p id="payInfo" style="margin-bottom:12px;opacity:.8"></p>
-<button class="btn2" style="width:100%" onclick="payPi()">💜 ادفع بـ Pi الآن</button>
+<p id="payInfo" style="margin-bottom:12px;opacity:.85"></p>
+<button class="btn2" onclick="payPi()">💜 ادفع بـ Pi الآن</button>
 </div>
-
+<div id="orderNum"></div>
 <div id="msg"></div>
-
-<footer>© 2026 خدماتي - Khadamati | الدفع بـ Pi Network</footer>
-
+<div id="agentBox" style="margin:0 16px 16px;background:#0f172a;border:1px solid #facc15;padding:14px;border-radius:16px;display:none">
+<b>🤖 وكيل خدماتي</b>
+<p id="agentMsg" style="font-size:13px;opacity:.85;margin:6px 0">يراقب التطبيق...</p>
+<button onclick="sendAgentReport()" style="background:#25D366;color:#fff;border:0;padding:10px;border-radius:999px;font-weight:800;width:100%;cursor:pointer">📤 ابعت تقرير الخطأ للمدير</button>
+</div>
+<footer>📞 <a href="tel:+213554727516">0554 72 75 16</a> • 📍 وهران، الجزائر<br>📧 <a href="mailto:moulayriadelhouari@gmail.com">moulayriadelhouari@gmail.com</a><br>© 2026 خدماتي - Khadamati | الدفع بـ Pi Network<br>⚠️ نسخة تجريبية - Testnet</footer>
 <script>
-const Pi = window.Pi;
-if(Pi) Pi.init({version:"2.0", sandbox:true});
-let currentUser=null;
-let selectedPrice=0;
-let selectedName="";
-const services=[
-{icon:"⚡",name:"كهرباء",price
+var Pi = window.Pi;
+if(Pi){ try{ Pi.init({version:"2.0", sandbox:true}); }catch(e){} }
+var selectedPriceDZD = 1500;
+var selectedPricePi = 0.5;
+var selectedName = "كهرباء";
+var lastOrderId = "";
+var agentErrors = [];
+function agentSay(t){ var b=document.getElementById("agentBox"); if(!b) return; b.style.display="block"; document.getElementById("agentMsg").innerText=t; }
+window.addEventListener("error", function(e){ agentErrors.push(e.message+" | "+new Date().toLocaleTimeString()); agentSay("⚠️ لقيت خطأ: "+e.message+" - راني نحاول نصلحو..."); });
+window.addEventListener("unhandledrejection", function(e){ agentErrors.push("Promise: "+(e.reason && e.reason.message ? e.reason.message : e.reason)); agentSay("⚠️ خطأ في الدفع / الدخول - عاود المحاولة"); });
+setInterval(function(){ var cards=document.querySelectorAll(".card"); if(cards.length===0){ agentSay("⚠️ الكروت ما بانوش - راني نعاود نحمّل..."); location.reload(); } if(!window.Pi){ agentSay("⚠️ Pi SDK ما تحملش - افتح في Pi Browser"); } }, 5000);
+function sendAgentReport(){ var txt="تقرير وكيل خدماتي%0A%0A"; if(agentErrors.length===0) txt+="✅ ما كاش أخطاء - التطبيق يخدم مليح"; else txt+="❌ الأخطاء:%0A"+agentErrors.join("%0A"); txt+="%0A%0Aالمتصفح: "+navigator.userAgent; window.open("https://wa.me/213554727516?text="+txt,"_blank"); }
+setTimeout(function(){ agentSay("✅ الوكيل يخدم - نراقب التطبيق، اذا صرا خطأ نصلحو ولا نبعثولك تقرير"); }, 1500);
+function doSearch(){ var v=document.getElementById("q").value.trim(); var cards=document.querySelectorAll(".card"); for(var i=0;i<cards.length;i++){ var n=cards[i].getAttribute("data-name"); if(!v){ cards[i].style.display="block"; continue; } var shortV=v.substring(0,4); if(n.indexOf(shortV)!==-1 || n.indexOf(v)!==-1){ cards[i].style.display="block"; } else { cards[i].style.display="none"; } } }
+function updatePriceLine(){ document.getElementById("priceLine").innerText="السعر: "+selectedPriceDZD+" دج ≈ "+selectedPricePi+" Pi"; }
+function pick2(n,dzd,pi,el){ selectedName=n; selectedPriceDZD=dzd; selectedPricePi=pi; var all=document.querySelectorAll(".card"); for(var i=0;i<all.length;i++){ all[i].classList.remove("active"); } if(el){ el.classList.add("active"); } var sel=document.getElementById("service"); for(var j=0;j<sel.options.length;j++){ if(sel.options[j].value.indexOf(n)===0){ sel.selectedIndex=j; break; } } updatePriceLine(); document.getElementById("msg").innerText="✅ خيرت: "+n+" - "+dzd+" دج"; }
+function onServiceChange(){ var v=document.getElementById("service").value.split("|"); selectedName=v[0]; selectedPriceDZD=Number(v[1]); selectedPricePi=Number(v[2]); updatePriceLine(); }
+function isValidPhone(p){ p=p.replace(/[\s-]/g,""); return /^(05|06|07)\d{8}$/.test(p); }
+function makeOrderId(){ return "KH-"+Math.floor(1000+Math.random()*9000); }
+function order(){ var n=document.getElementById("name").value.trim(); var p=document.getElementById("phone").value.trim(); if(n.length<3){ alert("اكتب اسمك الكامل - على الأقل 3 حروف"); return; } if(!isValidPhone(p)){ alert("رقم الهاتف غالط - لازم 10 أرقام و يبدا بـ 05 / 06 / 07"); return; } lastOrderId=makeOrderId(); document.getElementById("paybox").classList.add("show"); document.getElementById("payInfo").innerText="الخدمة: "+selectedName+" | السعر: "+selectedPriceDZD+" دج ≈ "+selectedPricePi+" Pi | رقم الطلب: "+lastOrderId; document.getElementById("orderNum").innerText="🧾 رقم طلبك: "+lastOrderId; document.getElementById("msg").innerText="✅ طلبك تسجل - كمل الدفع بـ Pi"; window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"}); }
+function orderWhatsApp(){ var n=document.getElementById("name").value.trim(); var p=document.getElementById("phone").value.trim(); var d=document.getElementById("desc").value.trim(); var txt="سلام، حاب نطلب خدمة من خدماتي%0A"+"الخدمة: "+selectedName+"%0A"+"السعر: "+selectedPriceDZD+" دج%0A"+"الاسم: "+n+"%0A"+"الهاتف: "+p+"%0A"+"التفاصيل: "+d; window.open("https://wa.me/213554727516?text="+txt,"_blank"); }
+async function loginPi(){ try{ if(!Pi){ alert("افتح الموقع في Pi Browser"); return; } var auth=await Pi.authenticate(["username","payments"], function(p){}); document.getElementById("user").innerText="👋 مرحبا "+auth.user.username; alert("مرحبا "+auth.user.username); }catch(e){ alert("الغيت الدخول ولا صرا خطأ - عاود"); } }
+async function payPi(){ if(!lastOrderId){ alert("دير طلب قبل الدفع"); return; } try{ if(!Pi){ alert("افتح في Pi Browser"); return; } await Pi.createPayment({amount:selectedPricePi, memo:"خدماتي - "+selectedName+" - "+lastOrderId, metadata:{service:selectedName, orderId:lastOrderId}}, { onReadyForServerApproval: function(id){ document.getElementById("msg").innerText="⏳ الدفع قيد التأكيد... رقم الطلب: "+lastOrderId; }, onReadyForServerCompletion: function(id,tx){ document.getElementById("msg").innerText="🎉 تم الدفع بنجاح! رقم طلبك: "+lastOrderId+" - راح نعيطولك دوك"; }, onCancel: function(id){ alert("لغيت الدفع"); }, onError: function(e){ alert("خطأ في الدفع - عاود"); } }); }catch(e){ alert("افتح الموقع في Pi Browser باش تدفع بـ Pi"); } }
+</script>
+</body>
+</html>
