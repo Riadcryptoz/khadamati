@@ -63,7 +63,10 @@ async function loadConfig() {
   if (!response.ok) throw new Error("config_failed");
   state.config = await response.json();
   if (window.Pi) {
-    Pi.init({ version: "2.0", sandbox: Boolean(state.config.piSandbox) });
+    // sandbox:true is only for the desktop Pi Sandbox simulator; inside
+    // Pi Browser the network (Testnet/Mainnet) comes from the app
+    // registration in the Developer Portal, so init must use false.
+    Pi.init({ version: "2.0", sandbox: false });
     state.piReady = true;
   }
 }
