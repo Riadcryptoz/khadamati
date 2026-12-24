@@ -118,7 +118,7 @@ async function loginWithPi() {
     return Boolean(state.authToken);
   } catch (error) {
     console.error(error);
-    alert("تعذّر تسجيل الدخول بـ Pi.");
+    alert(`تعذّر تسجيل الدخول بـ Pi. ${error?.message || error || ""}`.trim());
     return false;
   }
 }
