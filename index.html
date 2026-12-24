@@ -1,437 +1,153 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خدماتي - Khadamati | خدمات منزلية في وهران - الدفع بـ Pi</title>
-<meta name="description" content="خدماتي - كهرباء، سباكة، تنظيف، توصيل، CCTV، دهان، نجارة وتكييف في وهران. اطلب خدمتك عبر Pi Browser أو WhatsApp.">
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Tahoma,Arial,sans-serif}
-body{background:linear-gradient(180deg,#0f172a,#1e1b4b,#0f172a);color:#fff;min-height:100vh;padding-bottom:70px}
-header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;position:sticky;top:0;z-index:50;border-bottom:2px solid #d4af37}
-.logo{font-size:20px;font-weight:900;white-space:nowrap;color:#facc15}
-.btn{background:#facc15;color:#0f172a;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14px}
-.btn2{background:#22c55e;color:#fff;border:0;padding:12px;border-radius:999px;font-weight:800;cursor:pointer;width:100%}
-.btnWa{background:#25D366;color:#062b14;border:0;padding:12px;border-radius:999px;font-weight:900;cursor:pointer;width:100%;margin-top:10px}
-.hero{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#2a1259,#312e81);border-bottom:2px solid #d4af37}
-.hero h1{font-size:30px;line-height:1.35}.hero h1 b{color:#facc15}
-.hero p{opacity:.9;margin-top:8px;font-size:14px}
-.trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.trust span{background:#1e293b;border:1px solid #475569;padding:6px 10px;border-radius:999px;font-size:12px}
-main{max-width:600px;margin:auto;padding:14px 16px}
-.search{background:#1e293b;padding:10px;border-radius:16px;display:flex;gap:8px;margin-bottom:14px;border:1px solid #334155}
-.search input{flex:1;background:#0f172a;border:1px solid #475569;color:#fff;padding:11px;border-radius:12px;outline:none;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.card{background:#1e293b;padding:14px;border-radius:18px;text-align:center;cursor:pointer;border:1px solid #475569;color:#fff}
-.card[aria-pressed="true"]{border:2px solid #facc15;background:#2a3a55;box-shadow:0 0 14px rgba(250,204,21,.25)}
-.card span{display:block;font-size:30px}
-.card strong{display:block;margin:6px 0 2px;font-size:16px}
-.card small{display:block;font-size:12px;opacity:.75}
-.card b{color:#facc15;display:block;margin-top:6px;font-size:14px}
-.card em{display:block;font-style:normal;font-size:11px;opacity:.7;margin-top:2px}
-.box,section.faq{background:#1e293b;padding:16px;border-radius:18px;border:1px solid #475569;margin-bottom:16px}
-.box h2,section.faq h2{font-size:18px;margin-bottom:10px;color:#facc15}
-label{display:block;margin-bottom:4px;font-size:13px;color:#e2e8f0}
-.box input,.box select,.box textarea{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;outline:none;font-size:15px}
-input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #facc15;outline-offset:2px}
-.paybox{display:none}.paybox.show{display:block}
-.notice{display:none;background:#334155;border:1px solid #facc15;color:#facc15;padding:10px;border-radius:12px;font-size:13px;margin-bottom:10px;text-align:center}
-#msg{text-align:center;padding:10px;color:#4ade80;font-weight:700;min-height:20px;line-height:1.6}
-#msg.err{color:#fca5a5}
-#orderNum{text-align:center;color:#facc15;font-weight:800;padding:6px}
-details{background:#0f172a;border:1px solid #475569;border-radius:12px;padding:12px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;color:#facc15}
-details p{margin-top:8px;font-size:14px;line-height:1.7;color:#cbd5e1}
-#agentBox{background:#0f172a;border:1px solid #facc15;padding:14px;border-radius:16px;display:none;margin-bottom:16px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#1e293b;border-top:1px solid #d4af37;padding:12px;z-index:50}
-nav a{color:#facc15;text-decoration:none;font-size:14px}
-footer{text-align:center;padding:18px;opacity:.75;font-size:12px;line-height:1.8;border-top:1px solid #334155}
-footer a{color:#4ade80;text-decoration:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="خدماتي — خدمات منزلية في وهران، بدون رسوم معاينة، 50% عبر Pi و50% كاش بعد الإنجاز." />
+  <title>خدماتي — Pi Network</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
-<header id="top">
-  <div class="logo">🦁 خدماتي</div>
-  <button type="button" class="btn" id="loginBtn" onclick="loginPi()">🔐 دخول بـ Pi</button>
-</header>
+  <header class="topbar">
+    <div class="brand">🦁 خدماتي</div>
+    <button id="pi-auth-btn" class="auth-btn" type="button">دخول بـ Pi</button>
+  </header>
 
-<div class="hero">
-  <h1>أي خدمة تحتاجها؟<br><b>نوصلوهالك لباب الدار</b></h1>
-  <p>كهرباء • سباكة • تنظيف • توصيل • CCTV • دهان • نجارة • تكييف - في وهران</p>
-  <p id="user">👤 ضيف - سجل دخولك بـ Pi</p>
-  <div class="trust">
-    <span>⭐ 4.9 / 5</span>
-    <span>✅ +350 خدمة مكتملة</span>
-    <span>📍 وهران - الجزائر</span>
-  </div>
-</div>
-
-<main>
-  <div class="search">
-    <input id="q" type="search" aria-label="بحث عن خدمة" placeholder="🔍 واش تحوس؟ مثال: كهرب...">
-    <button type="button" class="btn" onclick="doSearch()">بحث</button>
-  </div>
-
-  <div class="grid" id="grid"></div>
-  <p id="none" hidden style="text-align:center;margin-bottom:14px;color:#fca5a5">ما لقيناش هاد الخدمة. اكتبها في التفاصيل وابعثلنا.</p>
-
-  <form class="box" id="form" novalidate onsubmit="event.preventDefault(); order();">
-    <h2>📝 اطلب خدمة الآن</h2>
-
-    <label for="name">الاسم الكامل</label>
-    <input id="name" autocomplete="name" placeholder="على الأقل 3 حروف">
-
-    <label for="phone">رقم الهاتف</label>
-    <input id="phone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="0554727516">
-
-    <label for="area">الحي أو البلدية في وهران</label>
-    <select id="area">
-      <option value="وهران - وسط المدينة">وهران - وسط المدينة</option>
-      <option value="حي الصباح (Usto)">حي الصباح (Usto)</option>
-      <option value="العقيد لطفي">العقيد لطفي</option>
-      <option value="بئر الجير">بئر الجير</option>
-      <option value="السانية">السانية</option>
-      <option value="مرسى الكبير / عين الترك">مرسى الكبير / عين الترك</option>
-      <option value="حي آخر في وهران">حي آخر في وهران (اكتب التفاصيل)</option>
-    </select>
-
-    <label for="service">الخدمة</label>
-    <select id="service" onchange="onServiceChange()"></select>
-
-    <label for="desc">التفاصيل</label>
-    <textarea id="desc" rows="3" placeholder="اشرح المشكل والعنوان الدقيق..."></textarea>
-
-    <p id="priceLine" style="text-align:center;margin-bottom:10px;color:#facc15;font-weight:800"></p>
-
-    <div class="notice" id="piEnvNotice">
-      ⚠️ الدفع بـ Pi متاح داخل <b>Pi Browser</b> فقط. يمكنك إتمام الطلب عبر WhatsApp.
+  <section class="hero">
+    <h1>أي خدمة تحتاجها؟ نوصلوها لباب الدار</h1>
+    <p>بدون رسوم معاينة • التسعير بعد الفحص • 50% عبر Pi و50% كاش بعد الإنجاز</p>
+    <div class="badges">
+      <span class="badge" id="user-status-badge">👤 ضيف — سجل دخولك بـ Pi</span>
+      <span class="badge" id="rating-summary-badge">لا توجد تقييمات بعد</span>
+      <span class="badge">📍 وهران، الجزائر</span>
     </div>
-
-    <button type="submit" class="btn" id="orderPiBtn" style="width:100%">✅ اطلب الآن - الدفع بـ Pi</button>
-    <button type="button" class="btnWa" onclick="orderWhatsApp()">💬 اطلب عبر WhatsApp (نقداً)</button>
-  </form>
-
-  <div class="box paybox" id="paybox">
-    <h2>💰 تأكيد الدفع بـ Pi</h2>
-    <p id="payInfo" style="margin-bottom:12px;opacity:.9"></p>
-    <button type="button" class="btn2" id="payPiBtn" onclick="payPi()">💜 ادفع بـ Pi الآن</button>
-  </div>
-
-  <div id="orderNum"></div>
-  <div id="msg" role="status" aria-live="polite"></div>
-
-  <div id="agentBox">
-    <b>🤖 وكيل خدماتي</b>
-    <p id="agentMsg" style="font-size:13px;opacity:.85;margin:6px 0">يراقب التطبيق...</p>
-    <button type="button" onclick="sendAgentReport()" style="background:#25D366;color:#062b14;border:0;padding:10px;border-radius:999px;font-weight:800;width:100%;cursor:pointer">📤 ابعث تقرير الخطأ للمدير</button>
-  </div>
-
-  <section class="faq" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">❓ الأسئلة الشائعة</h2>
-    <details>
-      <summary>كيف يتم حساب السعر بـ Pi؟</summary>
-      <p>نعتمد سعراً مرجعياً تجريبياً على Testnet (1 Pi = 3000 دج)، ويتم التحقق من العملية عبر خادم التطبيق.</p>
-    </details>
-    <details>
-      <summary>هل يمكن الدفع نقداً؟</summary>
-      <p>نعم، يمكنك إرسال الطلب مباشرة عبر WhatsApp والدفع نقداً بالدينار الجزائري بعد إنجاز الخدمة.</p>
-    </details>
-    <details>
-      <summary>هل تغطون كامل ولاية وهران؟</summary>
-      <p>نعم، نغطي وسط المدينة، حي الصباح، العقيد لطفي، بئر الجير، السانية، والمناطق الساحلية حسب التوفر.</p>
-    </details>
   </section>
-</main>
 
-<nav aria-label="التنقل السفلي">
-  <a href="#top">🏠 الرئيسية</a>
-  <a href="#grid">خدماتنا</a>
-  <a href="#form">📝 اطلب</a>
-  <a href="#faq">الأسئلة</a>
-</nav>
+  <section id="services-section" class="section">
+    <h2 class="section-title">🛠️ اختر الخدمة (بدون تسعير مسبق)</h2>
+    <h3 class="service-category">صيانة عاجلة</h3>
+    <div class="services-grid">
+      <button type="button" class="service-card active" data-service="سباكة" aria-pressed="true"><strong>🔧 سباكة</strong><div>تسربات وتركيب</div></button>
+      <button type="button" class="service-card" data-service="كهرباء" aria-pressed="false"><strong>⚡ كهرباء</strong><div>تصليح وتركيب</div></button>
+      <button type="button" class="service-card" data-service="تكييف" aria-pressed="false"><strong>❄️ تكييف</strong><div>صيانة وشحن</div></button>
+      <button type="button" class="service-card" data-service="أجهزة كهربائية" aria-pressed="false"><strong>🧺 أجهزة كهربائية</strong><div>غسالات وثلاجات وأفران</div></button>
+    </div>
+    <h3 class="service-category">تشطيب</h3>
+    <div class="services-grid">
+      <button type="button" class="service-card" data-service="نجارة" aria-pressed="false"><strong>🪚 نجارة</strong><div>أبواب وأثاث خشبي</div></button>
+      <button type="button" class="service-card" data-service="بناء وترميم" aria-pressed="false"><strong>🧱 بناء وترميم</strong><div>بناء وتجديد وبلاط</div></button>
+      <button type="button" class="service-card" data-service="دهان" aria-pressed="false"><strong>🎨 دهان</strong><div>دهان وديكور جدران</div></button>
+      <button type="button" class="service-card" data-service="ألمنيوم وزجاج" aria-pressed="false"><strong>🪟 ألمنيوم وزجاج</strong><div>نوافذ وأبواب وواجهات</div></button>
+      <button type="button" class="service-card" data-service="حدادة" aria-pressed="false"><strong>🔩 حدادة</strong><div>أبواب وشبابيك حديدية</div></button>
+    </div>
+    <h3 class="service-category">منزل ذكي</h3>
+    <div class="services-grid">
+      <button type="button" class="service-card" data-service="كاميرات مراقبة" aria-pressed="false"><strong>📹 كاميرات مراقبة</strong><div>تركيب وضبط أنظمة</div></button>
+      <button type="button" class="service-card" data-service="إنترفون" aria-pressed="false"><strong>🔔 إنترفون</strong><div>تركيب وصيانة</div></button>
+      <button type="button" class="service-card" data-service="شبكات وإنترنت" aria-pressed="false"><strong>🌐 شبكات وإنترنت</strong><div>تمديد وضبط Wi-Fi</div></button>
+    </div>
+    <h3 class="service-category">خدمات منزلية</h3>
+    <div class="services-grid">
+      <button type="button" class="service-card" data-service="تنظيف" aria-pressed="false"><strong>🧹 تنظيف</strong><div>منازل ومكاتب</div></button>
+      <button type="button" class="service-card" data-service="نقل وتركيب أثاث" aria-pressed="false"><strong>🚚 نقل وتركيب أثاث</strong><div>نقل وفك وتركيب</div></button>
+    </div>
+  </section>
 
-<footer>
-  📞 <a href="tel:+213554727516">0554 72 75 16</a> • 📍 وهران، الجزائر<br>
-  📧 <a href="mailto:moulayriadelhouari@gmail.com">moulayriadelhouari@gmail.com</a><br>
-  © 2026 خدماتي - Khadamati | الدفع بـ Pi Network<br>
-  ⚠️ نسخة تجريبية - Testnet
-</footer>
+  <section id="request-section" class="section">
+    <h2 class="section-title">📝 إرسال طلب خدمة</h2>
+    <div class="notice">يلزم تسجيل الدخول بـ Pi أولًا حتى يرتبط الطلب بحسابك. يُحدد السعر بعد المعاينة، دون رسوم معاينة.</div>
+    <form id="order-form">
+      <div class="form-row">
+        <label for="order-service">الخدمة المختارة</label>
+        <input id="order-service" type="text" value="سباكة" readonly required />
+      </div>
+      <div class="form-row">
+        <label for="order-area">الحي / البلدية (وهران)</label>
+        <input id="order-area" type="text" placeholder="مثال: وسط المدينة، العقيد لطفي..." maxlength="120" required />
+      </div>
+      <div class="form-row">
+        <label for="order-customer">الاسم</label>
+        <input id="order-customer" type="text" placeholder="اسمك الكامل" maxlength="100" autocomplete="name" required />
+      </div>
+      <div class="form-row">
+        <label for="order-phone">رقم الهاتف</label>
+        <input id="order-phone" type="tel" placeholder="05xxxxxxxx" maxlength="30" autocomplete="tel" inputmode="tel" dir="ltr" required />
+      </div>
+      <div class="form-row">
+        <label for="order-details">تفاصيل العطل</label>
+        <textarea id="order-details" rows="2" maxlength="500" placeholder="اشرح المشكلة باختصار..."></textarea>
+      </div>
+      <button type="submit" id="order-submit-btn" class="btn-cash">إرسال الطلب (بانتظار المعاينة)</button>
+    </form>
+  </section>
 
-<script>
-const PI_REF_RATE_DZD = 3000;
-const services = [
-  ["⚡","كهرباء","تصليح وتركيب",1500,"4.9","electricite"],
-  ["🔧","سباكة","تسربات وتركيب",1200,"4.8","plomberie"],
-  ["🧹","تنظيف","منازل ومكاتب",2000,"5.0","nettoyage"],
-  ["🚚","توصيل","سريع في وهران",800,"4.9","livraison"],
-  ["📹","CCTV","تركيب كاميرات",8000,"4.9","camera كاميرا"],
-  ["🎨","دهان","دهان وديكور",3000,"4.8","peinture"],
-  ["🪵","نجارة","أثاث وأبواب",2500,"4.7","menuiserie"],
-  ["❄️","تكييف","تركيب وصيانة",3500,"4.9","climatisation clim"]
-];
+  <section id="my-orders-section" class="orders-section">
+    <div class="orders-header">
+      <h2 id="orders-title">📋 طلباتي</h2>
+      <button type="button" id="refresh-orders-btn" class="btn-secondary">تحديث</button>
+    </div>
+    <div id="orders-list"></div>
+  </section>
 
-const $ = (id) => document.getElementById(id);
-const dzdToPi = (dzd) => Number((Number(dzd) / PI_REF_RATE_DZD).toFixed(2));
-const norm = (s) => s.toLowerCase().trim().replace(/(^|\s)ال/g, "$1").replace(/[أإآ]/g, "ا");
+  <div id="admin-lock-bar" class="admin-lock-bar">
+    <span id="admin-lock-status">🔒 قسم التسعير مقفل (للمشرف/الحرفي فقط)</span>
+    <div class="lock-actions">
+      <input type="password" id="admin-pin-input" placeholder="رمز المشرف" maxlength="128" autocomplete="current-password" aria-label="رمز المشرف" />
+      <button type="button" id="admin-unlock-btn" class="btn-secondary">فتح</button>
+      <button type="button" id="admin-lock-btn" class="btn-secondary">قفل</button>
+    </div>
+  </div>
 
-const Pi = window.Pi;
-if (Pi) {
-  try { Pi.init({ version: "2.0", sandbox: true }); } catch (_) {}
-}
+  <section id="admin-quote-section" class="quote-section" hidden>
+    <div class="quote-header">
+      <h3>🛠️ تسعير الطلب بعد المعاينة (50% Pi / 50% كاش)</h3>
+    </div>
+    <form id="quote-form" class="quote-form">
+      <div class="form-row">
+        <label for="quote-order-select">رقم الطلب (orderId)</label>
+        <select id="quote-order-select" required></select>
+      </div>
+      <div class="form-row">
+        <label for="quote-total-pi">المبلغ الإجمالي المتفق عليه (بـ Pi)</label>
+        <input type="number" id="quote-total-pi" step="0.01" min="0.02" max="10000" placeholder="مثال: 1.2" required />
+      </div>
+      <div class="form-row">
+        <label for="quote-cash-dzd">المبلغ المتبقي كاش (بالدينار الجزائري، يثبّت الآن)</label>
+        <input type="number" id="quote-cash-dzd" step="1" min="0" placeholder="مثال: 1500" required />
+      </div>
+      <div class="form-row">
+        <label for="quote-notes">ملاحظات المعاينة (اختياري)</label>
+        <input type="text" id="quote-notes" maxlength="300" placeholder="مثال: تغيير صمام + أجرة اليد" />
+      </div>
+      <div id="quote-preview" class="quote-preview">حصة Pi (50%): <strong>0 Pi</strong> | المتبقي كاش: <strong>0 دج</strong></div>
+      <button type="submit" class="btn-pi">اعتماد السعر وتفعيل دفع 50% Pi</button>
+    </form>
+  </section>
 
-let selectedIndex = 0;
-let lastOrderId = "";
-const agentErrors = [];
+  <footer class="app-footer">
+    <span>وهران، الجزائر • بدون رسوم معاينة • 50% Pi + 50% كاش</span>
+    <button type="button" class="link-btn" data-legal="terms">الشروط والأحكام</button>
+    <button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button>
+  </footer>
 
-function agentSay(t) {
-  $("agentBox").style.display = "block";
-  $("agentMsg").textContent = t;
-}
+  <div id="legal-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="modal-head">
+        <h3 id="legal-modal-title">الشروط والأحكام</h3>
+        <button type="button" id="legal-close-btn" class="btn-secondary">إغلاق</button>
+      </div>
+      <div id="legal-modal-body" class="legal-body"></div>
+    </div>
+  </div>
 
-window.addEventListener("error", (e) => {
-  agentErrors.push((e.message || "Error") + " | " + new Date().toLocaleTimeString());
-  agentSay("⚠️ تم رصد خطأ في الصفحة.");
-});
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <a href="#services-section">الرئيسية</a>
+    <a href="#request-section">اطلب</a>
+    <a href="#my-orders-section">طلباتي</a>
+    <a href="#admin-lock-bar">المشرف</a>
+  </nav>
 
-window.addEventListener("unhandledrejection", (e) => {
-  const msg = e.reason && e.reason.message ? e.reason.message : String(e.reason || "Promise error");
-  agentErrors.push("Promise: " + msg);
-  agentSay("⚠️ خطأ أثناء الاتصال أو الدفع.");
-});
-
-function sendAgentReport() {
-  const report = agentErrors.length
-    ? "تقرير وكيل خدماتي\n\n❌ الأخطاء:\n" + agentErrors.join("\n")
-    : "تقرير وكيل خدماتي\n\n✅ لا توجد أخطاء مسجلة.";
-  const url = "https://wa.me/213554727516?text=" + encodeURIComponent(report);
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-function updatePriceLine() {
-  const s = services[selectedIndex];
-  $("priceLine").textContent = `السعر: ${s[3]} دج ≈ ${dzdToPi(s[3])} Pi (مرجع 1 Pi = ${PI_REF_RATE_DZD} دج)`;
-}
-
-function selectService(i) {
-  selectedIndex = Math.max(0, Math.min(services.length - 1, Number(i) || 0));
-  $("service").value = String(selectedIndex);
-  [...$("grid").children].forEach((card, j) => {
-    card.setAttribute("aria-pressed", String(j === selectedIndex));
-  });
-  updatePriceLine();
-  $("msg").className = "";
-  $("msg").textContent = `✅ اخترت: ${services[selectedIndex][1]} - ${services[selectedIndex][3]} دج`;
-}
-
-services.forEach((s, i) => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "card";
-  btn.setAttribute("aria-pressed", "false");
-  btn.dataset.search = norm(`${s[1]} ${s[2]} ${s[5]}`);
-
-  const icon = document.createElement("span"); icon.textContent = s[0];
-  const title = document.createElement("strong"); title.textContent = s[1];
-  const sub = document.createElement("small"); sub.textContent = s[2];
-  const pr = document.createElement("b"); pr.textContent = `${s[3]} دج`;
-  const rate = document.createElement("em"); rate.textContent = `≈ ${dzdToPi(s[3])} Pi • ⭐ ${s[4]}`;
-
-  btn.append(icon, title, sub, pr, rate);
-  btn.addEventListener("click", () => {
-    selectService(i);
-    $("form").scrollIntoView({ behavior: "smooth" });
-  });
-  $("grid").appendChild(btn);
-  $("service").add(new Option(`${s[1]} - ${s[3]} دج`, String(i)));
-});
-
-function onServiceChange() {
-  selectService(Number($("service").value) || 0);
-}
-
-function doSearch() {
-  const v = norm($("q").value);
-  let found = 0;
-  [...$("grid").children].forEach((card) => {
-    const ok = !v || card.dataset.search.includes(v);
-    card.hidden = !ok;
-    if (ok) found++;
-  });
-  $("none").hidden = found > 0;
-}
-$("q").addEventListener("input", doSearch);
-
-try {
-  const saved = JSON.parse(localStorage.getItem("khadamati_pref") || "{}");
-  if (saved.name) $("name").value = saved.name;
-  if (saved.phone) $("phone").value = saved.phone;
-  if (saved.area) $("area").value = saved.area;
-} catch (_) {}
-
-function normalizePhone(raw) {
-  return raw.replace(/[\s.-]/g, "").replace(/^(\+|00)?213/, "0");
-}
-
-function fail(text, id) {
-  $("msg").className = "err";
-  $("msg").textContent = text;
-  if (id && $(id)) $(id).focus();
-}
-
-function validateForm() {
-  const name = $("name").value.trim();
-  const phone = normalizePhone($("phone").value);
-  const area = $("area").value;
-  const desc = $("desc").value.trim();
-
-  if (name.length < 3) {
-    fail("اكتب اسمك الكامل (على الأقل 3 حروف).", "name");
-    return null;
-  }
-  if (!/^0[567]\d{8}$/.test(phone)) {
-    fail("رقم الهاتف غير صحيح. مثال: 0554727516", "phone");
-    return null;
-  }
-  try {
-    localStorage.setItem("khadamati_pref", JSON.stringify({ name, phone, area }));
-  } catch (_) {}
-  return { name, phone, area, desc };
-}
-
-function order() {
-  const info = validateForm();
-  if (!info) return;
-  const s = services[selectedIndex];
-  const piAmount = dzdToPi(s[3]);
-  lastOrderId = "KH-" + Date.now().toString(36).toUpperCase();
-
-  $("paybox").classList.add("show");
-  $("payInfo").textContent = `الخدمة: ${s[1]} | الحي: ${info.area} | السعر: ${s[3]} دج ≈ ${piAmount} Pi | رقم الطلب: ${lastOrderId}`;
-  $("orderNum").textContent = `🧾 رقم طلبك: ${lastOrderId}`;
-  $("msg").className = "";
-  $("msg").textContent = "✅ تم تسجيل الطلب - أكمل الدفع بـ Pi.";
-  $("paybox").scrollIntoView({ behavior: "smooth" });
-}
-
-function orderWhatsApp() {
-  const info = validateForm();
-  if (!info) return;
-  const s = services[selectedIndex];
-  const orderId = "KH-" + Date.now().toString(36).toUpperCase();
-  const lines = [
-    "سلام، حاب نطلب خدمة من خدماتي",
-    "رقم الطلب: " + orderId,
-    "الحي/البلدية: " + info.area,
-    "الخدمة: " + s[1],
-    "السعر: " + s[3] + " دج",
-    "الدفع: نقداً بعد إنجاز الخدمة",
-    "الاسم: " + info.name,
-    "الهاتف: " + info.phone,
-    "التفاصيل: " + (info.desc || "بدون تفاصيل")
-  ].join("\n");
-  const url = "https://wa.me/213554727516?text=" + encodeURIComponent(lines);
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-async function onIncompletePaymentFound(payment) {
-  if (!payment || !payment.identifier) return;
-  const txid = payment.transaction && payment.transaction.txid;
-  if (!txid) return;
-  await fetch("/api/pi/complete", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ paymentId: payment.identifier, txid })
-  });
-}
-
-function isPiBrowser() {
-  const ua = navigator.userAgent || "";
-  return /PiBrowser/i.test(ua) && Boolean(window.Pi);
-}
-
-function syncPiAvailability() {
-  const inPi = isPiBrowser();
-  $("piEnvNotice").style.display = inPi ? "none" : "block";
-  $("orderPiBtn").style.display = inPi ? "block" : "none";
-  $("payPiBtn").style.display = inPi ? "block" : "none";
-  $("loginBtn").style.opacity = inPi ? "1" : "0.6";
-}
-
-async function loginPi() {
-  if (!isPiBrowser()) {
-    alert("افتح التطبيق داخل Pi Browser لتسجيل الدخول.");
-    return;
-  }
-  try {
-    const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
-    $("user").textContent = "👋 مرحبا " + auth.user.username;
-  } catch (_) {
-    alert("تم إلغاء الدخول أو حدث خطأ.");
-  }
-}
-
-async function payPi() {
-  if (!lastOrderId) {
-    alert("سجّل الطلب أولاً قبل الدفع.");
-    return;
-  }
-  if (!isPiBrowser()) {
-    alert("الدفع بـ Pi متاح داخل Pi Browser فقط.");
-    return;
-  }
-  const info = validateForm();
-  if (!info) return;
-
-  const s = services[selectedIndex];
-  const amountPi = dzdToPi(s[3]);
-
-  try {
-    await window.Pi.createPayment(
-      {
-        amount: amountPi,
-        memo: `خدماتي - ${s[1]} - ${lastOrderId}`,
-        metadata: { service: s[1], orderId: lastOrderId, dzd: s[3], area: info.area }
-      },
-      {
-        async onReadyForServerApproval(paymentId) {
-          $("msg").className = "";
-          $("msg").textContent = "⏳ جاري اعتماد الدفع...";
-          const r = await fetch("/api/pi/approve", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ paymentId })
-          });
-          if (!r.ok) throw new Error("Approve failed");
-        },
-        async onReadyForServerCompletion(paymentId, txid) {
-          $("msg").className = "";
-          $("msg").textContent = "⏳ جاري إتمام الدفع...";
-          const r = await fetch("/api/pi/complete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ paymentId, txid })
-          });
-          if (!r.ok) throw new Error("Complete failed");
-          $("msg").className = "";
-          $("msg").textContent = `🎉 تم الدفع بنجاح! رقم طلبك: ${lastOrderId}`;
-        },
-        onCancel() {
-          alert("تم إلغاء الدفع.");
-        },
-        onError() {
-          fail("حدث خطأ أثناء الدفع بـ Pi.");
-        }
-      }
-    );
-  } catch (_) {
-    fail("تعذر إتمام الدفع بـ Pi - تأكد من إعدادات Testnet والسيرفر.");
-  }
-}
-
-selectService(0);
-syncPiAvailability();
-setTimeout(syncPiAvailability, 800);
-</script>
+  <script src="/app.js"></script>
 </body>
 </html>
