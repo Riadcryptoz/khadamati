@@ -244,10 +244,14 @@ async function payHalfWithPi(orderId) {
         },
         {
           onReadyForServerApproval: async (paymentId) => {
-            await apiFetch("/api/pi/approve", {
-              method: "POST",
-              body: JSON.stringify({ paymentId, orderId: order.orderId }),
-            });
+            try {
+              await apiFetch("/api/pi/approve", {
+                method: "POST",
+                body: JSON.stringify({ paymentId, orderId: order.orderId }),
+              });
+            } catch (error) {
+              done(reject, error);
+            }
           },
           onReadyForServerCompletion: async (paymentId) => {
             try {
@@ -472,7 +476,7 @@ function renderOrders() {
   container.innerHTML = state.orders
     .map((order) => {
       let actions = "";
-      if (order.status === "WAITING_PI_PAYMENT" && state.role === "user") {
+      if (order.status === "WAITING_PI_PAYMENT" && state.currentUser && order.username === state.currentUser.username) {
         actions += `<button class="btn-pi" data-action="pay" data-order-id="${escapeHtml(order.orderId)}" ${state.paymentInFlight ? "disabled" : ""}>ادفع 50% بـ Pi (${escapeHtml(order.halfPi)} Pi)</button>`;
       }
       if (order.status === "HALF_PI_PAID_PENDING_CASH" && state.role === "admin") {

@@ -1,1 +1,43 @@
-{"headers":[{"headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},{"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' https://sdk.minepi.com; style-src 'self'; connect-src 'self' https://api.minepi.com https://sdk.minepi.com; img-src 'self' data:; frame-src https://*.minepi.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://*.minepi.com"}],"source":"/(.*)"},{"headers":[{"key":"Cache-Control","value":"no-store"}],"source":"/api/(.*)"}]}
+{
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://sdk.minepi.com; style-src 'self'; connect-src 'self' https://*.minepi.com https://*.pinet.com; img-src 'self' data: https://*.minepi.com https://*.pinet.com; frame-src https://*.minepi.com https://*.pinet.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://*.minepi.com https://*.pinet.com"
+        }
+      ],
+      "source": "/(.*)"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ],
+      "source": "/api/(.*)"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ],
+      "source": "/(index.html|app.js|styles.css)"
+    }
+  ]
+}
