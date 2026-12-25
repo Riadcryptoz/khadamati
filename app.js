@@ -86,8 +86,14 @@ async function loadStats() {
 }
 
 function onIncompletePaymentFound(payment) {
-  // قد يُستدعى هذا قبل عودة authenticate، لذا نخزّن الدفعة ونعالجها بعد تسجيل الدخول.
-  if (payment?.identifier) state.pendingIncomplete.push(payment.identifier);
+  if (!payment?.identifier) return undefined;
+  return apiFetch("/api/pi/incomplete", {
+    method: "POST",
+    body: JSON.stringify({ paymentId: payment.identifier }),
+  }).catch((error) => {
+    console.error("incomplete_payment_recovery_failed", error);
+    state.pendingIncomplete.push(payment.identifier);
+  });
 }
 
 async function processPendingIncomplete() {
