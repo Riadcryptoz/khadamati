@@ -280,7 +280,7 @@ async function payHalfWithPi(orderId) {
   } catch (error) {
     console.error(error);
     await syncOrders();
-    alert(`${error.message || "تعذّر إتمام الدفع بـ Pi."} | code=${error?.code || "none"}`);
+    alert(error.message || "تعذّر إتمام الدفع بـ Pi.");
   } finally {
     state.paymentInFlight = false;
     renderOrders();
