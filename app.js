@@ -66,7 +66,7 @@ async function loadConfig() {
     // sandbox:true is only for the desktop Pi Sandbox simulator; inside
     // Pi Browser the network (Testnet/Mainnet) comes from the app
     // registration in the Developer Portal, so init must use false.
-    Pi.init({ version: "2.0", sandbox: false });
+    await Pi.init({ version: "2.0", sandbox: false });
     state.piReady = true;
   }
 }
