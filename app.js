@@ -122,7 +122,7 @@ async function loginWithPi() {
     return false;
   }
   try {
-    const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
+    const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
     state.currentUser = auth.user;
     state.authToken = auth.accessToken || null;
     if (state.authToken) sessionStorage.setItem("khadamati_pi_token", state.authToken);
