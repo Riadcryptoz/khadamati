@@ -90,10 +90,15 @@ function onIncompletePaymentFound(payment) {
   return apiFetch("/api/pi/incomplete", {
     method: "POST",
     body: JSON.stringify({ paymentId: payment.identifier }),
-  }).catch((error) => {
-    console.error("incomplete_payment_recovery_failed", error);
-    state.pendingIncomplete.push(payment.identifier);
-  });
+  })
+    .then((result) => {
+      state.lastIncompleteResult = `ok:${result?.action || "done"}`;
+    })
+    .catch((error) => {
+      console.error("incomplete_payment_recovery_failed", error);
+      state.lastIncompleteResult = `error:${error?.code || error?.message || "unknown"}`;
+      state.pendingIncomplete.push(payment.identifier);
+    });
 }
 
 async function processPendingIncomplete() {
@@ -127,7 +132,9 @@ async function loginWithPi() {
     return Boolean(state.authToken);
   } catch (error) {
     console.error(error);
-    alert(`تعذّر تسجيل الدخول بـ Pi. ${error?.message || error || ""}`.trim());
+    alert(
+      `تعذّر تسجيل الدخول بـ Pi. ${error?.message || error || ""} | incomplete=${state.lastIncompleteResult || "not_called"}`.trim()
+    );
     return false;
   }
 }
