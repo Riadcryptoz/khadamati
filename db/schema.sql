@@ -19,14 +19,17 @@ create table if not exists orders (
   details         text not null default '',
   status          text not null default 'WAITING_QUOTE'
                   check (status in ('WAITING_QUOTE','WAITING_PI_PAYMENT',
-                                    'HALF_PI_PAID_PENDING_CASH','COMPLETED',
+                                    'HALF_PI_PAID_PENDING_CASH','DEPOSIT_PAID','WAITING_BALANCE_PI_PAYMENT','COMPLETED',
                                     'CANCELLED','EXPIRED')),
   total_pi        numeric(18,7),
   half_pi         numeric(18,7),
-  cash_amount_dzd numeric(12,2),
+  cash_amount_dzd numeric(12,2) not null default 0,
   quote_notes     text not null default '',
   payment_id      text unique,
   txid            text unique,
+  balance_payment_id text unique,
+  balance_txid    text unique,
+  balance_paid_at timestamptz,
   rating          smallint check (rating between 1 and 5),
   idempotency_key text unique not null,
   version         int not null default 1,
@@ -44,6 +47,15 @@ alter table orders add constraint orders_service_name_check check (service_name 
   'نجارة','بناء وترميم','دهان','ألمنيوم وزجاج','حدادة',
   'كاميرات مراقبة','إنترفون','شبكات وإنترنت',
   'تنظيف','نقل وتركيب أثاث'));
+
+-- Pi-only two-stage payments on existing databases (deposit + balance, both in Pi).
+alter table orders add column if not exists balance_payment_id text unique;
+alter table orders add column if not exists balance_txid text unique;
+alter table orders add column if not exists balance_paid_at timestamptz;
+alter table orders alter column cash_amount_dzd set default 0;
+update orders set cash_amount_dzd = 0 where cash_amount_dzd is null;
+alter table orders drop constraint if exists orders_status_check;
+alter table orders add constraint orders_status_check check (status in ('WAITING_QUOTE','WAITING_PI_PAYMENT','HALF_PI_PAID_PENDING_CASH','DEPOSIT_PAID','WAITING_BALANCE_PI_PAYMENT','COMPLETED','CANCELLED','EXPIRED'));
 
 create index if not exists orders_pi_uid_idx on orders (pi_uid, created_at desc);
 create index if not exists orders_status_idx on orders (status, created_at desc);
