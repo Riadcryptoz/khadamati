@@ -110,14 +110,10 @@ export default async function handler(req, res) {
     if (body.action === "SET_QUOTE") {
       await requireAdmin(req);
       const totalPi = Number(body.totalPi);
-      const cashAmountDzd = Number(body.cashAmountDzd);
       if (
         !Number.isFinite(totalPi) ||
         totalPi < 0.02 ||
-        totalPi > 10000 ||
-        !Number.isFinite(cashAmountDzd) ||
-        cashAmountDzd < 0 ||
-        cashAmountDzd > 100000000
+        totalPi > 10000
       ) {
         return res.status(400).json({ error: "invalid_quote" });
       }
@@ -125,7 +121,7 @@ export default async function handler(req, res) {
         update orders
         set total_pi = ${totalPi},
             half_pi = ${halfOf(totalPi)},
-            cash_amount_dzd = ${cashAmountDzd},
+            cash_amount_dzd = 0,
             quote_notes = ${clean(body.quoteNotes, 300)},
             status = 'WAITING_PI_PAYMENT',
             quoted_at = now(),
@@ -136,11 +132,11 @@ export default async function handler(req, res) {
           and status in ('WAITING_QUOTE', 'WAITING_PI_PAYMENT')
         returning *`;
       if (!rows.length) return res.status(409).json({ error: "invalid_state" });
-      await audit(orderId, "admin", "QUOTE_SET", { totalPi, cashAmountDzd });
+      await audit(orderId, "admin", "QUOTE_SET", { totalPi });
       return res.status(200).json({ ok: true, order: mapOrder(rows[0]) });
     }
 
-    if (body.action === "CONFIRM_CASH") {
+    if (body.action === "REQUEST_BALANCE_PAYMENT") {
       await requireAdmin(req);
       const rows = await sql`
         update orders
@@ -149,10 +145,10 @@ export default async function handler(req, res) {
             version = version + 1,
             updated_at = now()
         where public_id = ${orderId}
-          and status = 'HALF_PI_PAID_PENDING_CASH'
+          and status in ('DEPOSIT_PAID', 'HALF_PI_PAID_PENDING_CASH')
         returning *`;
       if (!rows.length) return res.status(409).json({ error: "invalid_state" });
-      await audit(orderId, "admin", "CASH_CONFIRMED", {});
+      await audit(orderId, "admin", "BALANCE_PAYMENT_REQUESTED", {});
       return res.status(200).json({ ok: true, order: mapOrder(rows[0]) });
     }
 
