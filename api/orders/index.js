@@ -140,8 +140,7 @@ export default async function handler(req, res) {
       await requireAdmin(req);
       const rows = await sql`
         update orders
-        set status = 'COMPLETED',
-            completed_at = now(),
+        set status = 'WAITING_BALANCE_PI_PAYMENT',
             version = version + 1,
             updated_at = now()
         where public_id = ${orderId}
