@@ -5,17 +5,18 @@ import {
   amountsEqual,
   assertPaymentMatchesOrder,
   halfOf,
+  balanceOf,
   isValidPhone,
   newPublicId,
   verifyPasscode,
 } from "../lib/pure.js";
 
-const order = { pi_uid: "u1", public_id: "KH-TEST123", half_pi: "0.6000000" };
+const order = { pi_uid: "u1", public_id: "KH-TEST123", total_pi: "1.2100000", half_pi: "0.6050000" };
 const payment = {
   direction: "user_to_app",
   network: "Pi Testnet",
   user_uid: "u1",
-  amount: 0.6,
+  amount: 0.605,
   to_address: "GAPPWALLET",
   metadata: { orderId: "KH-TEST123" },
 };
@@ -24,6 +25,8 @@ test("amount comparison is exact at 1e-7 Pi", () => {
   assert.equal(amountsEqual(0.6, "0.6000000"), true);
   assert.equal(amountsEqual(0.5999, 0.6), false);
   assert.equal(halfOf(1.21), 0.605);
+  assert.equal(balanceOf(1.21), 0.605);
+  assert.equal(halfOf(0.0000003) + balanceOf(0.0000003), 0.0000003);
 });
 
 test("valid payment matches order", () => {
@@ -31,6 +34,12 @@ test("valid payment matches order", () => {
     assertPaymentMatchesOrder(payment, order, { sandbox: true, appWallet: "GAPPWALLET" }),
     true
   );
+});
+
+test("balance payment matches order", () => {
+  const balance = { ...payment, metadata: { orderId: "KH-TEST123", stage: "balance" } };
+  assert.equal(assertPaymentMatchesOrder(balance, order, { sandbox: true, appWallet: "GAPPWALLET" }), true);
+  assert.throws(() => assertPaymentMatchesOrder({ ...balance, amount: 0.6 }, order, { sandbox: true, appWallet: "GAPPWALLET" }), /payment_mismatch/);
 });
 
 test("payment mismatch cases are rejected", () => {
