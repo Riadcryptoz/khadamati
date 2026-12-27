@@ -414,7 +414,7 @@ async function handleQuoteSubmit(event) {
 
 function syncAdminUI() {
   const isAdmin = state.role === "admin";
-  document.getElementById("admin-quote-section").hidden = !isAdmin;
+  document.getElementById("admin-quote-section").hidden = !isAdmin; if (isAdmin) { const bar = document.getElementById("admin-lock-bar"); bar.hidden = false; bar.style.display = ""; }
   document.getElementById("admin-lock-status").textContent = isAdmin
     ? "🔓 وضع المشرف مفعّل (يمكن تسعير الطلبات وتأكيد الكاش)"
     : "🔒 قسم التسعير مقفل (للمشرف/الحرفي فقط)";
@@ -560,7 +560,7 @@ document.getElementById("quote-form").addEventListener("submit", handleQuoteSubm
 document.getElementById("quote-total-pi").addEventListener("input", updateQuotePreview);
 document.getElementById("quote-cash-dzd").addEventListener("input", updateQuotePreview);
 document.getElementById("refresh-orders-btn").addEventListener("click", syncOrders);
-document.getElementById("admin-unlock-btn").addEventListener("click", unlockAdmin);
+document.getElementById("admin-toggle-btn")?.addEventListener("click", () => { const bar = document.getElementById("admin-lock-bar"); const show = bar.hidden; bar.hidden = !show; bar.style.display = show ? "" : "none"; if (show) bar.scrollIntoView({ behavior: "smooth" }); }); document.getElementById("admin-unlock-btn").addEventListener("click", unlockAdmin);
 document.getElementById("admin-lock-btn").addEventListener("click", lockAdmin);
 document.getElementById("legal-close-btn").addEventListener("click", closeLegalModal);
 document.getElementById("legal-modal").addEventListener("click", (event) => {
