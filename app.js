@@ -132,7 +132,25 @@ async function loginWithPi() {
   }
 }
 
+function updateOrderSubmitState() {
+  const submitBtn = document.getElementById("order-submit-btn");
+  if (!submitBtn) return;
+  const loggedIn = Boolean(state.currentUser);
+  submitBtn.disabled = !loggedIn;
+  submitBtn.title = loggedIn ? "" : "سجل دخولك بـ Pi أولًا لإرسال الطلب";
+  let hint = document.getElementById("order-login-hint");
+  if (!hint) {
+    hint = document.createElement("p");
+    hint.id = "order-login-hint";
+    hint.className = "notice";
+    submitBtn.after(hint);
+  }
+  hint.textContent = loggedIn ? "" : "سجل دخولك بـ Pi أولًا لإرسال الطلب";
+  hint.hidden = loggedIn;
+}
+
 function updateUserBadge() {
+  updateOrderSubmitState();
   const badge = document.getElementById("user-status-badge");
   const button = document.getElementById("pi-auth-btn");
   if (state.currentUser?.username) {
@@ -569,6 +587,8 @@ document.addEventListener("visibilitychange", () => {
     syncOrders();
   }
 });
+
+updateOrderSubmitState();
 
 (async function init() {
   try {
