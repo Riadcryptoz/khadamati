@@ -44,7 +44,7 @@ select:focus-visible, textarea:focus-visible {
 .badge { background: rgba(0,0,0,0.35); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); }
 .section, .orders-section, .quote-section {
   max-width: 680px; margin: 16px auto; padding: 16px;
-  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; scroll-margin-top: 72px;
 }
 .section-title { margin: 0 0 12px; color: var(--gold-soft); font-size: 1.05rem; }
 .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
