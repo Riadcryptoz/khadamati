@@ -92,7 +92,7 @@
     <div id="orders-list"></div>
   </section>
 
-  <div id="admin-lock-bar" class="admin-lock-bar">
+  <div id="admin-lock-bar" class="admin-lock-bar" hidden style="display:none">
     <span id="admin-lock-status">🔒 قسم التسعير مقفل (للمشرف/الحرفي فقط)</span>
     <div class="lock-actions">
       <input type="password" id="admin-pin-input" placeholder="رمز المشرف" maxlength="128" autocomplete="current-password" aria-label="رمز المشرف" />
@@ -130,7 +130,7 @@
   <footer class="app-footer">
     <span>وهران، الجزائر • بدون رسوم معاينة • 50% Pi + 50% كاش</span>
     <button type="button" class="link-btn" data-legal="terms">الشروط والأحكام</button>
-    <button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button>
+    <button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button>      <button type="button" class="link-btn" id="admin-toggle-btn">الإدارة</button>
   </footer>
 
   <div id="legal-modal" class="modal-backdrop" hidden>
@@ -147,7 +147,7 @@
     <a href="#services-section">الرئيسية</a>
     <a href="#request-section">اطلب</a>
     <a href="#my-orders-section">طلباتي</a>
-    <a href="#admin-lock-bar">المشرف</a>
+    
   </nav>
 
   <script src="/app.js?v=9"></script>
