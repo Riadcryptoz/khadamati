@@ -54,7 +54,7 @@ test/pure.test.js                  اختبارات وحدة
 |---|---|
 | `DATABASE_URL` | رابط Postgres من الخطوة 1 |
 | `PI_API_KEY` | مفتاح Pi Platform API من Developer Portal |
-| `PI_SANDBOX` | `true` للتجربة (Testnet) — غيّره إلى `false` فقط عند الإطلاق على Mainnet |
+| `PI_SANDBOX` | Server-side network validation only (`/api/config` exposes it as `piSandbox`): `true` for Testnet validation, `false` for Mainnet. It does not control `Pi.init` — the frontend correctly hard-codes `sandbox: false` inside Pi Browser, including on Testnet (`sandbox: true` is only for the desktop Pi Sandbox simulator), so `PI_SANDBOX=true` is not what makes Testnet login work. |
 | `PI_APP_WALLET_ADDRESS` | عنوان محفظة التطبيق المستلمة (موصى به بشدة) |
 | `ADMIN_PASSCODE` | رمز مشرف طويل وعشوائي (16+ حرفًا) |
 | `WHATSAPP_NUMBER` | رقم واتساب بصيغة دولية دون `+` |
