@@ -2,8 +2,10 @@
 
 const STATUS_LABELS = {
   WAITING_QUOTE: "بانتظار المعاينة / التسعير",
-  WAITING_PI_PAYMENT: "بانتظار دفع 50% Pi",
-  HALF_PI_PAID_PENDING_CASH: "تم دفع 50% Pi — بانتظار الكاش",
+  WAITING_PI_PAYMENT: "بانتظار دفع العربون (50% Pi)",
+  HALF_PI_PAID_PENDING_CASH: "تم دفع العربون — بانتظار إنجاز الخدمة",
+  DEPOSIT_PAID: "تم دفع العربون — بانتظار إنجاز الخدمة",
+  WAITING_BALANCE_PI_PAYMENT: "تم إنجاز الخدمة — بانتظار دفع الباقي (50% Pi)",
   COMPLETED: "مكتمل",
   CANCELLED: "ملغي",
   EXPIRED: "منتهي",
@@ -238,7 +240,7 @@ async function handleOrderSubmit(event) {
   }
 }
 
-async function payHalfWithPi(orderId) {
+async function payHalfWithPi(orderId, stage = "deposit") {
   if (state.paymentInFlight) return;
   if (!state.piReady || !window.Pi) return alert("افتح التطبيق داخل Pi Browser.");
   if (!state.authToken) {
@@ -246,7 +248,7 @@ async function payHalfWithPi(orderId) {
     if (!loggedIn) return;
   }
   const order = state.orders.find((item) => item.orderId === orderId);
-  if (!order || !order.halfPi) return alert("لم يتم اعتماد السعر لهذا الطلب بعد.");
+  const amountPi = stage === "balance" ? Number(order?.balancePi ?? (order ? order.totalPi - order.halfPi : 0)) : Number(order?.halfPi); if (!order || !amountPi) return alert("لم يتم اعتماد السعر لهذا الطلب بعد.");
 
   state.paymentInFlight = true;
   renderOrders();
@@ -262,9 +264,9 @@ async function payHalfWithPi(orderId) {
       };
       Pi.createPayment(
         {
-          amount: Number(order.halfPi),
-          memo: `خدماتي - ${order.serviceName} - ${order.orderId}`,
-          metadata: { orderId: order.orderId, split: "50_PI_50_CASH" },
+          amount: amountPi,
+          memo: `خدماتي - ${order.serviceName} - ${order.orderId} - ${stage === "balance" ? "الباقي" : "عربون"}`,
+          metadata: { orderId: order.orderId, stage },
         },
         {
           onReadyForServerApproval: async (paymentId) => {
@@ -294,7 +296,7 @@ async function payHalfWithPi(orderId) {
       );
     });
     await syncOrders();
-    alert(`تم تأكيد 50% (${order.halfPi} Pi) للطلب ${order.orderId}. المتبقي كاش بعد الإنجاز.`);
+    alert(stage === "balance" ? `تم تأكيد دفع الباقي (${amountPi} Pi) للطلب ${order.orderId}. اكتمل الدفع بـ Pi.` : `تم تأكيد العربون (${amountPi} Pi) للطلب ${order.orderId}. الباقي بـ Pi بعد إنجاز الخدمة.`);
   } catch (error) {
     console.error(error);
     await syncOrders();
@@ -305,11 +307,11 @@ async function payHalfWithPi(orderId) {
   }
 }
 
-async function markCashCompleted(orderId) {
+async function requestBalancePayment(orderId) {
   try {
     await apiFetch("/api/orders", {
       method: "PATCH",
-      body: JSON.stringify({ orderId, action: "CONFIRM_CASH" }),
+      body: JSON.stringify({ orderId, action: "REQUEST_BALANCE_PAYMENT" }),
     });
     await syncOrders();
   } catch (error) {
@@ -357,7 +359,7 @@ function sendOrderToWhatsApp(orderId) {
   ];
   if (order.totalPi) {
     lines.push(
-      `الإجمالي: ${order.totalPi} Pi | حصة Pi (50%): ${order.halfPi} Pi | المتبقي كاش: ${order.cashAmountDzd} دج`
+      `الإجمالي: ${order.totalPi} Pi | العربون (50% Pi): ${order.halfPi} Pi | الباقي (50% Pi): ${order.balancePi} Pi`
     );
   }
   if (order.details) lines.push(`التفاصيل: ${order.details}`);
@@ -385,23 +387,22 @@ function populateQuoteOrdersSelect() {
 
 function updateQuotePreview() {
   const total = Number(document.getElementById("quote-total-pi").value);
-  const cash = Number(document.getElementById("quote-cash-dzd").value);
   const halfPi = total > 0 ? Math.round((total / 2) * 1e7) / 1e7 : 0;
+  const balancePi = total > 0 ? Math.round((total - halfPi) * 1e7) / 1e7 : 0;
   document.getElementById("quote-preview").innerHTML =
-    `حصة Pi (50%): <strong>${halfPi} Pi</strong> | المتبقي كاش: <strong>${Number.isFinite(cash) ? cash : 0} دج</strong>`;
+    `العربون (50% Pi): <strong>${halfPi} Pi</strong> | الباقي (50% Pi): <strong>${balancePi} Pi</strong>`;
 }
 
 async function handleQuoteSubmit(event) {
   event.preventDefault();
   const orderId = document.getElementById("quote-order-select").value;
   const totalPi = Number(document.getElementById("quote-total-pi").value);
-  const cashAmountDzd = Number(document.getElementById("quote-cash-dzd").value);
   const quoteNotes = document.getElementById("quote-notes").value.trim();
   if (!orderId) return alert("اختر طلبًا أولًا.");
   try {
     await apiFetch("/api/orders", {
       method: "PATCH",
-      body: JSON.stringify({ orderId, action: "SET_QUOTE", totalPi, cashAmountDzd, quoteNotes }),
+      body: JSON.stringify({ orderId, action: "SET_QUOTE", totalPi, quoteNotes }),
     });
     event.target.reset();
     updateQuotePreview();
@@ -416,7 +417,7 @@ function syncAdminUI() {
   const isAdmin = state.role === "admin";
   document.getElementById("admin-quote-section").hidden = !isAdmin; if (isAdmin) { const bar = document.getElementById("admin-lock-bar"); bar.hidden = false; bar.style.display = ""; }
   document.getElementById("admin-lock-status").textContent = isAdmin
-    ? "🔓 وضع المشرف مفعّل (يمكن تسعير الطلبات وتأكيد الكاش)"
+    ? "🔓 وضع المشرف مفعّل (يمكن تسعير الطلبات وطلب دفع الباقي بـ Pi)"
     : "🔒 قسم التسعير مقفل (للمشرف/الحرفي فقط)";
   document.getElementById("orders-title").textContent = isAdmin ? "📋 كل الطلبات (مشرف)" : "📋 طلباتي";
 }
@@ -455,7 +456,7 @@ function openLegalModal(type) {
     terms: {
       title: "الشروط والأحكام — خدماتي",
       html: `<p>• لا توجد رسوم معاينة مسبقة؛ يُحدد السعر بعد الفحص ويُعرض عليك قبل أي دفع.</p>
-             <p>• الدفع: 50% عبر Pi بعد اعتماد السعر، و50% كاش بالدينار بعد إنجاز الخدمة، بالمبلغ المثبّت وقت التسعير.</p>
+             <p>• الدفع بـ Pi فقط على مرحلتين: عربون 50% بـ Pi بعد اعتماد السعر، والباقي 50% بـ Pi بعد إنجاز الخدمة.</p>
              <p>• يمكنك إلغاء الطلب قبل دفع حصة Pi. بعد الدفع، أي إلغاء أو استرجاع يتم بالاتفاق المباشر معنا عبر واتساب مع ذكر رقم الطلب.</p>
              <p>• رقم الطلب (orderId) هو مرجع المتابعة الوحيد؛ احتفظ به.</p>`,
     },
@@ -501,10 +502,13 @@ function renderOrders() {
     .map((order) => {
       let actions = "";
       if (order.status === "WAITING_PI_PAYMENT" && state.currentUser && order.username === state.currentUser.username) {
-        actions += `<button class="btn-pi" data-action="pay" data-order-id="${escapeHtml(order.orderId)}" ${state.paymentInFlight ? "disabled" : ""}>ادفع 50% بـ Pi (${escapeHtml(order.halfPi)} Pi)</button>`;
+        actions += `<button class="btn-pi" data-action="pay" data-stage="deposit" data-order-id="${escapeHtml(order.orderId)}" ${state.paymentInFlight ? "disabled" : ""}>ادفع العربون بـ Pi (${escapeHtml(order.halfPi)} Pi)</button>`;
       }
-      if (order.status === "HALF_PI_PAID_PENDING_CASH" && state.role === "admin") {
-        actions += `<button class="btn-cash" data-action="cash" data-order-id="${escapeHtml(order.orderId)}">تأكيد استلام الكاش (${escapeHtml(order.cashAmountDzd)} دج)</button>`;
+      if (order.status === "WAITING_BALANCE_PI_PAYMENT" && state.currentUser && order.username === state.currentUser.username) {
+        actions += `<button class="btn-pi" data-action="pay" data-stage="balance" data-order-id="${escapeHtml(order.orderId)}" ${state.paymentInFlight ? "disabled" : ""}>ادفع الباقي بـ Pi (${escapeHtml(order.balancePi)} Pi)</button>`;
+      }
+      if (["DEPOSIT_PAID", "HALF_PI_PAID_PENDING_CASH"].includes(order.status) && state.role === "admin") {
+        actions += `<button class="btn-pi" data-action="balance-request" data-order-id="${escapeHtml(order.orderId)}">إتمام الخدمة وطلب دفع الباقي بـ Pi</button>`;
       }
       if (
         state.role === "user" &&
@@ -537,7 +541,7 @@ function renderOrders() {
           <div class="order-pricing">
             ${
               order.totalPi
-                ? `<div><strong>الإجمالي:</strong> ${escapeHtml(order.totalPi)} Pi | <strong>حصة Pi (50%):</strong> ${escapeHtml(order.halfPi)} Pi | <strong>المتبقي كاش:</strong> ${escapeHtml(order.cashAmountDzd)} دج</div>
+                ? `<div><strong>الإجمالي:</strong> ${escapeHtml(order.totalPi)} Pi | <strong>العربون (50% Pi):</strong> ${escapeHtml(order.halfPi)} Pi | <strong>الباقي (50% Pi):</strong> ${escapeHtml(order.balancePi)} Pi</div>
                    ${order.quoteNotes ? `<div>${escapeHtml(order.quoteNotes)}</div>` : ""}
                    ${order.txid ? `<div class="order-txid ltr">txid: ${escapeHtml(order.txid)}</div>` : ""}`
                 : "السعر يُحدد بعد المعاينة (بدون رسوم معاينة)."
@@ -558,7 +562,6 @@ document.getElementById("services-section").addEventListener("click", (event) =>
 document.getElementById("order-form").addEventListener("submit", handleOrderSubmit);
 document.getElementById("quote-form").addEventListener("submit", handleQuoteSubmit);
 document.getElementById("quote-total-pi").addEventListener("input", updateQuotePreview);
-document.getElementById("quote-cash-dzd").addEventListener("input", updateQuotePreview);
 document.getElementById("refresh-orders-btn").addEventListener("click", syncOrders);
 document.getElementById("admin-toggle-btn")?.addEventListener("click", () => { const bar = document.getElementById("admin-lock-bar"); const show = bar.hidden; bar.hidden = !show; bar.style.display = show ? "" : "none"; if (show) bar.scrollIntoView({ behavior: "smooth" }); }); document.getElementById("admin-unlock-btn").addEventListener("click", unlockAdmin);
 document.getElementById("admin-lock-btn").addEventListener("click", lockAdmin);
@@ -575,9 +578,9 @@ document.querySelectorAll("[data-legal]").forEach((button) => {
 document.getElementById("orders-list").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
-  const { action, orderId } = button.dataset;
-  if (action === "pay") payHalfWithPi(orderId);
-  if (action === "cash") markCashCompleted(orderId);
+  const { action, orderId, stage } = button.dataset;
+  if (action === "pay") payHalfWithPi(orderId, stage);
+  if (action === "balance-request") requestBalancePayment(orderId);
   if (action === "cancel") cancelOrder(orderId);
   if (action === "wa") sendOrderToWhatsApp(orderId);
   if (action === "rate") submitOrderRating(orderId);
