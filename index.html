@@ -104,7 +104,7 @@
 
   <section id="admin-quote-section" class="quote-section" hidden>
     <div class="quote-header">
-      <h3>🛠️ تسعير الطلب بعد المعاينة (50% Pi / 50% كاش)</h3>
+      <h3>🛠️ تسعير الطلب بعد المعاينة (الدفع بـ Pi على مرحلتين)</h3>
     </div>
     <form id="quote-form" class="quote-form">
       <div class="form-row">
@@ -112,7 +112,7 @@
         <select id="quote-order-select" required></select>
       </div>
       <div class="form-row">
-        <label for="quote-total-pi">المبلغ الإجمالي المتفق عليه (بـ Pi)</label>
+        <label for="quote-total-pi">المبلغ الإجمالي المتفق عليه بـ Pi (عربون 50% الآن والباقي 50% بعد الإنجاز)</label>
         <input type="number" id="quote-total-pi" step="0.01" min="0.02" max="10000" placeholder="مثال: 1.2" required />
       </div>
       <div class="form-row">
@@ -124,12 +124,12 @@
         <input type="text" id="quote-notes" maxlength="300" placeholder="مثال: تغيير صمام + أجرة اليد" />
       </div>
       <div id="quote-preview" class="quote-preview">العربون (50% Pi): <strong>0 Pi</strong> | الباقي (50% Pi): <strong>0 Pi</strong></div>
-      <button type="submit" class="btn-pi">اعتماد السعر وتفعيل دفع 50% Pi</button>
+      <button type="submit" class="btn-pi">اعتماد السعر وتفعيل دفع العربون بـ Pi</button>
     </form>
   </section>
 
   <footer class="app-footer">
-    <span>وهران، الجزائر • بدون رسوم معاينة • 50% Pi + 50% كاش</span>
+    <span>وهران، الجزائر • بدون رسوم معاينة • الدفع بـ Pi فقط: عربون 50% والباقي 50% بعد الإنجاز</span>
     <button type="button" class="link-btn" data-legal="terms">الشروط والأحكام</button>
     <button type="button" class="link-btn" data-legal="privacy">سياسة الخصوصية</button>      <button type="button" class="link-btn" id="admin-toggle-btn">الإدارة</button>
   </footer>
