@@ -557,7 +557,7 @@ function renderOrders() {
 document.getElementById("pi-auth-btn").addEventListener("click", loginWithPi);
 document.getElementById("services-section").addEventListener("click", (event) => {
   const card = event.target.closest(".service-card");
-  if (card) selectService(card);
+  if (card) { selectService(card); document.querySelector("#request-section")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 });
 document.getElementById("order-form").addEventListener("submit", handleOrderSubmit);
 document.getElementById("quote-form").addEventListener("submit", handleQuoteSubmit);
