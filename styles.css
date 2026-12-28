@@ -385,3 +385,8 @@ img, input, select, textarea, button { max-width: 100%; }
 .craftsman-photo{display:block;width:100%;max-width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:14px;margin-top:14px;box-sizing:border-box;}
 .craftsman-caption{margin:8px 0 0;color:var(--muted);font-size:.9rem;}
 @media(max-width:400px){.craftsman-card{padding:14px;}.craftsman-badge{margin-inline-start:0;}.craftsman-icon{width:48px;height:48px;flex-basis:48px;font-size:1.45rem;}}
+
+.craftsmen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;}
+.craftsmen-grid .craftsman-card{min-width:0;max-width:100%;}
+
+
