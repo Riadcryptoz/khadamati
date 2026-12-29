@@ -73,7 +73,7 @@ test("public ids are unguessable-looking and unique", () => {
 });
 
 test("expanded service catalog", () => {
-  assert.equal(SERVICES.length, 14);
+  assert.equal(SERVICES.length, 15);
   for (const service of ["نجارة", "بناء وترميم", "كاميرات مراقبة", "دهان", "حدادة"]) {
     assert.ok(SERVICES.includes(service), service);
   }
