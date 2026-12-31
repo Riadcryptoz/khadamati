@@ -39,5 +39,6 @@
       ],
       "source": "/(index.html|app.js|styles.css)"
     }
-  ]
+  ],
+  "rewrites": [{ "source": "/demo.mp4", "destination": "/khadamati-demo-v3.mp4" }]
 }
