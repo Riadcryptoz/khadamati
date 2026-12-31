@@ -1,0 +1,1 @@
+{"dependencies":{"@neondatabase/serverless":"^1.0.1"},"engines":{"node":">=20"},"name":"khadamati","private":true,"scripts":{"check":"node scripts/check.mjs","migrate":"node scripts/migrate.mjs","test":"node --test"},"type":"module","version":"1.0.0"}
