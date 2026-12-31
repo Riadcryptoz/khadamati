@@ -243,7 +243,9 @@ async function handleOrderSubmit(event) {
 async function payHalfWithPi(orderId, stage = "deposit") {
   if (state.paymentInFlight) return;
   if (!state.piReady || !window.Pi) return alert("افتح التطبيق داخل Pi Browser.");
-  if (!state.authToken) {
+  // Always re-authenticate before createPayment: a token restored from
+  // sessionStorage does not grant the Pi SDK "payments" scope in this page load.
+  {
     const loggedIn = await loginWithPi();
     if (!loggedIn) return;
   }
